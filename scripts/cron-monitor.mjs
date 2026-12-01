@@ -128,7 +128,7 @@ async function main() {
       addLog(`回归结果: ${preflight.tools} tools, ${preflight.catalogKiB} KiB, REA ${preflight.reaVersion}`);
       
       // 对比 baseline (6.8.0)
-      const baseline = { tools: 263, catalogKiB: 343.9, reaVersion: "6.10.1" };
+      const baseline = { tools: 274, catalogKiB: 403.0, reaVersion: "7.0.0" };
       const toolDiff = preflight.tools - baseline.tools;
       const catalogDiff = (preflight.catalogKiB - baseline.catalogKiB).toFixed(1);
       const versionSame = preflight.reaVersion === baseline.reaVersion;
