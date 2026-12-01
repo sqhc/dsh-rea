@@ -24,9 +24,9 @@ const PREFLIGHT_SCRIPT = join(ROOT, "scripts/preflight.mjs");
 const BASELINE_FILE = join(ROOT, "monitoring-baseline.md");
 const LOGS_DIR = join(ROOT, "logs");
 const BASELINE = {
-  tools: 207,
-  catalogKiB: 214.1,
-  reaVersion: "6.7.0",
+  tools: 274,
+  catalogKiB: 403.0,
+  reaVersion: "7.0.0",
 };
 
 function parseArgs() {
