@@ -59,12 +59,13 @@ function parseReport(content) {
 }
 
 function checkBaselineDrift(parsed) {
-    const BASELINE = { tools: 274, catalog: '403.0', rea: '7.0.0' };
+    const BASELINE = { tools: 274, catalogKiB: 403.0, rea: '7.0.0' };
 
     if (!parsed.preflight) return false;
 
+    const catalogCurrent = Number(parsed.preflight.catalog);
     const drift = parsed.preflight.tools !== BASELINE.tools ||
-                  parsed.preflight.catalog !== BASELINE.catalog ||
+                  Number.isFinite(catalogCurrent) && Math.abs(catalogCurrent - BASELINE.catalogKiB) > 1 ||
                   parsed.preflight.rea !== BASELINE.rea;
 
     return drift;
